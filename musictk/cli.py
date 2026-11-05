@@ -45,7 +45,9 @@ def lyrics(path: Path, lyrics_dir: Path | None, delay: float) -> None:
     Scans PATH for audio files and downloads synced lyrics from lrclib.net.
     PATH can be either a directory or a single audio file.
     Each .lrc file is saved next to its audio file and to the lyrics
-    directory, so players that read either location find it.
+    directory, so players that read either location find it. If a file
+    already has lyrics in only one location, the existing file is copied
+    to the other one.
     Supports MP3, FLAC, M4A, WAV, OGG, and OPUS files.
 
     Requests are sent sequentially and spaced out (default 1s) to respect

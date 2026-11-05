@@ -11,8 +11,10 @@ Built with Python 3.13, strict typing, and modern best practices.
 - Automatically fetch synced (timestamped) lyrics from lrclib.net
 - Supports MP3, FLAC, M4A, WAV, OGG, and OPUS formats
 - Saves lyrics as LRC files compatible with music players (rmpc, etc.)
+- Robust matching: ignores featuring credits and album-name variants, and picks the best hit by title, artist, and track duration
+- Falls back to plain (untimed) lyrics when no synced version exists
 - Async processing for lightning-fast execution
-- Smart duplicate detection (won't re-fetch existing lyrics)
+- Smart duplicate detection (won't re-fetch existing lyrics, and mirrors them to both storage locations)
 
 ### 🔍 Similar Track Discovery
 
@@ -100,7 +102,7 @@ musictk lyrics ~/Music
 musictk lyrics /path/to/album --lyrics-dir /custom/lyrics/path
 ```
 
-Lyrics are saved next to each audio file and to `~/Music/mpd/lyrics/` by default (configurable with `--lyrics-dir`). A track is skipped if lyrics already exist in either location. Requests are sent sequentially and spaced out (default 1s, configurable with `--delay`) to respect lrclib.net's rate limits, and `Retry-After` responses are honored.
+Lyrics are saved next to each audio file and to `~/Music/mpd/lyrics/` by default (configurable with `--lyrics-dir`). If a track already has lyrics in only one of those locations, the existing file is copied to the other one instead of being re-fetched. Search queries strip featuring credits and do not require the album name to match, then the best candidate is chosen by title, artist, and duration (synced lyrics preferred). Requests are sent sequentially and spaced out (default 1s, configurable with `--delay`) to respect lrclib.net's rate limits, and `Retry-After` responses are honored.
 
 ### Playlist Sync
 
