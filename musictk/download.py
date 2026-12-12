@@ -167,9 +167,7 @@ def search_youtube(query: str, max_results: int = 5) -> list[SearchResult]:
             continue
 
         duration_raw = entry.get("duration_seconds")
-        duration = (
-            int(duration_raw) if isinstance(duration_raw, int | float) else None
-        )
+        duration = int(duration_raw) if isinstance(duration_raw, int | float) else None
         if duration is not None and duration > MAX_DURATION_SECONDS:
             continue
 
@@ -569,7 +567,6 @@ def download_album_art(thumbnail_url: str) -> tuple[bytes, str] | None:
 def embed_album_art(mp3_path: Path, image_data: bytes, mime_type: str) -> bool:
     """Embed already downloaded album art into an MP3 file."""
     try:
-
         audio = MP3(mp3_path, ID3=ID3)
 
         if audio.tags is None:
@@ -615,9 +612,7 @@ def add_album_art_to_tracks(paths: list[Path], thumbnail_url: str) -> None:
     click.echo(f"Album art embedded in {embedded}/{len(paths)} tracks")
 
 
-def enrich_downloaded_files(
-    paths: list[Path], *, preserve_album: bool = False
-) -> None:
+def enrich_downloaded_files(paths: list[Path], *, preserve_album: bool = False) -> None:
     """Best-effort metadata enrichment shared by every download workflow.
 
     Album downloads pass `preserve_album=True` so per-track MusicBrainz

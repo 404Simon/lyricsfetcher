@@ -77,9 +77,7 @@ def _clean_track_for_lookup(artist: str, title: str) -> tuple[str, str]:
     return cleaned_artist, cleaned_title
 
 
-def _coerce_track(
-    artist: str | None, title: str | None
-) -> tuple[str, str] | None:
+def _coerce_track(artist: str | None, title: str | None) -> tuple[str, str] | None:
     if not artist or not title:
         return None
     cleaned_artist, cleaned_title = _clean_track_for_lookup(artist, title)
@@ -228,9 +226,7 @@ def fetch_similar_tracks(
         if len(merged) >= limit:
             return merged[:limit]
 
-    search_queries = [
-        f"{a} {t}" for a, t in candidates
-    ]
+    search_queries = [f"{a} {t}" for a, t in candidates]
     search_queries.extend([t for _, t in candidates])
     for query in search_queries:
         for found_artist, found_title in _search_tracks_from_api(
@@ -323,9 +319,7 @@ def read_audio_files_metadata(directory: Path) -> list[tuple[str, str]]:
                     if key in tags:
                         val = tags[key]
                         artist = (
-                            str(val[0])
-                            if hasattr(val, "__getitem__")
-                            else str(val)
+                            str(val[0]) if hasattr(val, "__getitem__") else str(val)
                         )
                         break
             if title and artist:
@@ -431,9 +425,13 @@ def _apply_r128_gain(opus_path: Path) -> tuple[bool, str]:
         proc = subprocess.run(
             [
                 "ffmpeg",
-                "-i", str(opus_path),
-                "-af", "loudnorm=print_format=json",
-                "-f", "null", "-",
+                "-i",
+                str(opus_path),
+                "-af",
+                "loudnorm=print_format=json",
+                "-f",
+                "null",
+                "-",
             ],
             capture_output=True,
             text=True,
@@ -444,7 +442,7 @@ def _apply_r128_gain(opus_path: Path) -> tuple[bool, str]:
     except subprocess.TimeoutExpired:
         return False, "ffmpeg timed out"
 
-    output = (proc.stderr + proc.stdout)
+    output = proc.stderr + proc.stdout
     json_blocks: list[str] = []
     collecting = False
     buffer: list[str] = []
@@ -497,15 +495,11 @@ def run_similar(
     limit = quantity if quantity is not None else 3
 
     if search_text:
-        results, source_tracks = fetch_similar_for_query(
-            search_text, api_key, limit
-        )
+        results, source_tracks = fetch_similar_for_query(search_text, api_key, limit)
         if not source_tracks:
             print("No source tracks found for query.")
             return
-        artists_titles = ", ".join(
-            f"{a} - {t}" for a, t in source_tracks[:3]
-        )
+        artists_titles = ", ".join(f"{a} - {t}" for a, t in source_tracks[:3])
         print(f"Source: {artists_titles}")
     else:
         tracks = read_audio_files_metadata(Path.cwd())
@@ -516,9 +510,7 @@ def run_similar(
         print(f"Found {len(tracks)} track(s) in current directory.")
 
         existing_tracks = read_audio_files_metadata(Path.cwd())
-        existing_keys = {
-            _normalize_track_key(a, t) for a, t in existing_tracks
-        }
+        existing_keys = {_normalize_track_key(a, t) for a, t in existing_tracks}
         seen: set[str] = set()
         merged: list[tuple[str, str]] = []
         fetch_limit = max(6, limit * 4)
@@ -542,8 +534,7 @@ def run_similar(
         if results:
             track_word = "track" if consulted == 1 else "tracks"
             print(
-                f"Consulted {consulted} source {track_word}, "
-                f"found {len(results)} new."
+                f"Consulted {consulted} source {track_word}, found {len(results)} new."
             )
 
     if not results:

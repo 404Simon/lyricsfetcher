@@ -972,9 +972,7 @@ def enrich_audio_files(
             if credits:
                 print(f"  ✓ Production credits: {', '.join(credits)}")
 
-            if apply_auto_tags(
-                file_path, tag_data, preserve=locked_fields_for_file
-            ):
+            if apply_auto_tags(file_path, tag_data, preserve=locked_fields_for_file):
                 success_count += 1
                 print("  ✓ Tags applied")
 

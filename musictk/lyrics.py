@@ -300,12 +300,8 @@ class LyricsFetcher:
             artist, result.get("artistName", "")
         )
 
-        score = (
-            title_similarity * _TITLE_WEIGHT + artist_similarity * _ARTIST_WEIGHT
-        )
-        score += self._duration_bonus(
-            metadata.get("duration"), result.get("duration")
-        )
+        score = title_similarity * _TITLE_WEIGHT + artist_similarity * _ARTIST_WEIGHT
+        score += self._duration_bonus(metadata.get("duration"), result.get("duration"))
         if result.get("syncedLyrics"):
             score += _SYNCED_BONUS
 
@@ -505,9 +501,7 @@ class LyricsFetcher:
 
         return None
 
-    def save_lrc_file(
-        self, audio_file_path: Path, lyrics_data: LyricsResult
-    ) -> bool:
+    def save_lrc_file(self, audio_file_path: Path, lyrics_data: LyricsResult) -> bool:
         try:
             lrc_paths = self.lrc_paths(audio_file_path)
 
